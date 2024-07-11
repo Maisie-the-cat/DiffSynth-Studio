@@ -153,7 +153,7 @@ image = pipe(
 image.save("image_with_lora.jpg")
 ```
 
-Prompt: 
+Prompt: a dog is jumping, flowers around the dog, the background is mountains and clouds
 
 |Without LoRA|With LoRA|
 |-|-|
