@@ -44,4 +44,7 @@ video = pipe(
     negative_prompt="画面暗、低分辨率、不良手、文本、缺少手指、多余的手指、裁剪、低质量、颗粒状、签名、水印、用户名、模糊。",
     num_inference_steps=30, cfg_scale=9, num_frames=51, seed=1
 )
-save_video(video, "video.mp4", fps=25, quality=5)
+save_video(
+    video, "video.mp4", fps=25, quality=5,
+    ffmpeg_params=["-vf", "atadenoise=0a=0.1:0b=0.1:1a=0.1:1b=0.1"]
+)
