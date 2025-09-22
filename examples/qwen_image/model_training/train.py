@@ -83,7 +83,7 @@ class QwenImageTrainingModule(DiffusionTrainingModule):
         return {**inputs_shared, **inputs_posi}
     
     
-    def forward(self, data, inputs=None, return_inputs=False):
+    def forward(self, data, inputs=None, return_inputs=False, **kwargs):
         # Inputs
         if inputs is None:
             inputs = self.forward_preprocess(data)
