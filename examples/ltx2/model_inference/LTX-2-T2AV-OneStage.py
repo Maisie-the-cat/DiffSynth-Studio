@@ -31,16 +31,16 @@ height, width, num_frames = 512, 768, 121
 video, audio = pipe(
     prompt=prompt,
     negative_prompt=negative_prompt,
-    seed=43,
+    seed=10,
     height=height,
     width=width,
     num_frames=num_frames,
-    tiled=False,
+    tiled=True,
 )
 write_video_audio_ltx2(
     video=video,
     audio=audio,
-    output_path='ltx2_onestage.mp4',
+    output_path='ltx2_onestage_oven.mp4',
     fps=24,
     audio_sample_rate=24000,
 )
