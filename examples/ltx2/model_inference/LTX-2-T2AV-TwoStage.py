@@ -24,11 +24,7 @@ pipe = LTX2AudioVideoPipeline.from_pretrained(
     stage2_lora_config=ModelConfig(model_id="Lightricks/LTX-2", origin_file_pattern="ltx-2-19b-distilled-lora-384.safetensors"),
 )
 
-prompt = """
-INT. OVEN – DAY. Static camera from inside the oven, looking outward through the slightly fogged glass door. Warm golden light glows around freshly baked cookies. The baker’s face fills the frame, eyes wide with focus, his breath fogging the glass as he leans in. Subtle reflections move across the glass as steam rises.
-Baker (whispering dramatically): “Today… I achieve perfection.”
-He leans even closer, nose nearly touching the glass.
-"""
+prompt = "A girl is speaking: “I enjoy working with Diffsynth-Studio, it's a great tool.”"
 negative_prompt = (
     "blurry, out of focus, overexposed, underexposed, low contrast, washed out colors, excessive noise, "
     "grainy texture, poor lighting, flickering, motion blur, distorted proportions, unnatural skin tones, "
@@ -46,18 +42,17 @@ height, width, num_frames = 512 * 2, 768 * 2, 121
 video, audio = pipe(
     prompt=prompt,
     negative_prompt=negative_prompt,
-    seed=0,
+    seed=43,
     height=height,
     width=width,
     num_frames=num_frames,
     tiled=True,
     use_two_stage_pipeline=True,
-    num_inference_steps=40,
 )
 write_video_audio_ltx2(
     video=video,
     audio=audio,
-    output_path='ltx2_twostage_oven.mp4',
+    output_path='ltx2_twostage.mp4',
     fps=24,
     audio_sample_rate=24000,
 )
